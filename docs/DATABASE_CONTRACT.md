@@ -4,7 +4,8 @@
 
 The SQLite files are native digiKam databases and external systems of record.
 The client borrows access to them; it does not define or migrate their schema.
-The contract below describes how this library may interact with them.
+The contract below describes how this client/access layer may interact with
+them.
 
 | Database | Contract |
 |---|---|
@@ -34,7 +35,7 @@ Supported reads should:
 - use typed results for known native concepts;
 - preserve the distinction between a missing record and an unsupported or
   unreadable schema;
-- allow context cancellation;
+- allow caller cancellation;
 - use read-only connections where writes are not allowed;
 - reject cross-database joins that rely on an unverified identifier mapping;
   and
@@ -56,8 +57,8 @@ validated. Validated writes must:
 Namespaced image properties are a candidate mechanism for opaque
 application-specific values. Key ownership, payload format, retention, and
 lifecycle semantics must be defined by the application using the property.
-This library must not interpret those values unless a future typed contract is
-explicitly added and versioned.
+This client/access layer must not interpret those values unless a future typed
+contract is explicitly added and versioned.
 
 ## Compatibility and identity
 
@@ -67,7 +68,7 @@ version alone is not proof that a native database is supported.
 Numeric image IDs may change after a delete and reimport. IDs from auxiliary
 databases are not assumed to match catalog IDs. Collection paths, source
 fingerprints, and native relations all need version-specific investigation
-before the library can offer an identity or reconciliation guarantee.
+before the client can offer an identity or reconciliation guarantee.
 
 ## Backup boundary
 

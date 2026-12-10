@@ -11,7 +11,7 @@ distribution and local SQLite, because that is the intended initial deployment
 environment. Record:
 
 - macOS and architecture;
-- digiKam and library versions or commits;
+- digiKam and client revisions;
 - database and application paths;
 - fixture contents;
 - test commands; and
