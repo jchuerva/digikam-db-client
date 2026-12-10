@@ -2,13 +2,14 @@
 
 ## Boundary
 
-`digikam-db-go-client` is a Go library for native digiKam database access. It
-owns typed database operations and compatibility checks, but it does not own the
-databases, their lifecycle, or application-specific meaning stored in them.
+`digikam-db-client` is a language-neutral client/access layer for native digiKam
+database access. It owns typed database operations and compatibility checks,
+but it does not own the databases, their lifecycle, or application-specific
+meaning stored in them.
 
 ```mermaid
 flowchart LR
-  C[digikam-db-go-client]
+  C[digikam-db-client]
   C --> D1[(digikam4.db)]
   C --> D2[(thumbnails-digikam.db)]
   C --> D3[(recognition.db)]
@@ -19,28 +20,30 @@ The public boundary should expose bounded operations, result types, and typed
 errors. It should not expose database handles for arbitrary SQL or depend on a
 remote service.
 
-## Proposed layout
+## Proposed capability layout
 
-The package layout is a proposal, not a published API:
+The layout below names conceptual responsibilities, not implementation packages,
+modules, or a published API. The implementation language remains undecided.
 
 | Area | Candidate responsibility |
 |---|---|
-| `catalog/images` | Image records and native media metadata |
-| `catalog/albums` | Album and collection navigation |
-| `catalog/tags` | Tag reads and later validated writes |
-| `catalog/comments` | Comment reads and later validated writes |
-| `catalog/properties` | Opaque, namespaced image-property access |
-| `catalog/relations` | Native relation reads and later validated writes |
-| `catalog/history` | Native history reads and later validated writes |
-| `thumbnails` | Read-only thumbnail lookup |
-| `recognition` | Read-only recognition mapping |
-| `similarity` | Read-only similarity data |
-| `internal/schema` | Compatibility inspection and supported-version rules |
-| `internal/sqlite` | Local SQLite opening, backup, and busy handling |
-| `internal/transactions` | Short, bounded transaction policy |
+| Catalog images | Image records and native media metadata |
+| Catalog albums | Album and collection navigation |
+| Catalog tags | Tag reads and later validated writes |
+| Catalog comments | Comment reads and later validated writes |
+| Catalog properties | Opaque, namespaced image-property access |
+| Catalog relations | Native relation reads and later validated writes |
+| Catalog history | Native history reads and later validated writes |
+| Thumbnails | Read-only thumbnail lookup |
+| Recognition | Read-only recognition mapping |
+| Similarity | Read-only similarity data |
+| Schema compatibility | Inspection and supported-version rules |
+| Local SQLite | Opening, backup, and busy handling |
+| Transactions | Short, bounded transaction policy |
 
-The final layout may change before the first release. Candidate table names and
-semantics remain subject to validation against real digiKam versions.
+The final organization and language-specific structure may change before the
+first release. Candidate table names and semantics remain subject to validation
+against real digiKam versions.
 
 ## Access path
 
@@ -48,7 +51,7 @@ semantics remain subject to validation against real digiKam versions.
 2. Enforce read-only mode when requested or when the database is initially
    supported for reads only.
 3. Inspect enough schema/version information to accept or reject an operation.
-4. Execute a typed operation with context cancellation and a bounded busy
+4. Execute a typed operation with caller cancellation and a bounded busy
    policy.
 5. Return typed results and typed errors without leaking SQL implementation
    details.
